@@ -48,6 +48,10 @@ needed. Two constraints worth knowing before you reuse them:
 | `office-cleaning-urbana-il.jpg` | Private office, hardwood floor polished |
 | `commercial-restroom-cleaning.jpg` | Facility restroom |
 
+`site/hero-hallway.jpg` (homepage hero) is also a real AICS job photo, supplied by
+the client Dec 2026: an office hallway with mopped tile floors and a wet-floor sign.
+It is portrait (952x1269), so the full-width hero shows its middle band.
+
 ## Remaining stock placeholders (`assets/img/site/`, `assets/img/services/`)
 
 Pexels License (free commercial use, no attribution). These are the four
@@ -55,7 +59,6 @@ services the client has no photos of yet, plus the hero and two backgrounds.
 Their alt text describes the scene and never claims it is an AICS job - keep it
 that way until a real photo replaces the file.
 
-- `site/hero.jpg`: B&W crew cleaning an interior (homepage hero). Pexels 6195274
 - `site/breaker-3.jpg`: B&W squeegee on glass (contact hero). Pexels 6197120
 - `services/home.jpg`: vacuuming a modern living room. Pexels 6195949
 - `services/windows.jpg`: cleaning a large interior window. Pexels 6197122
