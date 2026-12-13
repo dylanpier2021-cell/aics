@@ -57,6 +57,10 @@
     /* Checklist section: no background photo, so a plain band with less padding */
     .breaker { padding-block: clamp(80px, 11vw, 140px); background: var(--bg-elevated); }
     .breaker::after { content: none; }
+    /* Cleaning checklist in the checklist section: two columns on wider screens */
+    .checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; margin-top: 28px; }
+    .breaker .checklist-grid li span { margin-top: 4px; }
+    @media (max-width: 700px) { .checklist-grid { grid-template-columns: 1fr; } }
   </style>
   <!-- Reveal-animation safety net. Marks the page as JS-capable so the CSS may
        hide reveal elements, then un-hides everything if main.js has not taken
@@ -496,8 +500,16 @@
     <section class="breaker">
       <div class="container">
         <div class="breaker__inner reveal">
-          <h2>Our Checklist-Based Cleaning Process</h2>
-          <p>We build a checklist around your space and hold every clean to it, so the fifth visit looks exactly like the first. That is what it means to hand the cleaning to a team you can count on.</p>
+          <h2>Our Commercial and Home Cleaning Checklist</h2>
+          <p>Every commercial and home cleaning visit in Champaign-Urbana follows the same checklist, which we agree on with you before we start:</p>
+          <ul class="check-list checklist-grid">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>Restrooms and bathrooms<span>Sanitize toilets, sinks and fixtures; restock supplies; disinfect touchpoints</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>Kitchens and break rooms<span>Wipe counters, appliances and tables; empty trash</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>Floors<span>Vacuum carpets, mop hard floors and spot clean entry mats</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>Offices and common areas<span>Dust desks, shelves and ledges; clean glass and mirrors</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>High-touch surfaces<span>Disinfect door handles, light switches and railings</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>Final walkthrough<span>We review every item before leaving</span></div></li>
+          </ul>
           <div class="btn-row">
             <a class="btn btn--primary btn--lg" href="#quote">Get a free quote</a>
           </div>
