@@ -186,9 +186,12 @@ ul { padding-left: 1.1rem; }
   position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(8px);
   min-width: 300px; background: var(--bg-elevated); border: 1px solid var(--gold-border); border-radius: var(--radius);
   box-shadow: var(--shadow-lg); padding: 8px; list-style: none; margin: 0;
-  opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease;
+  opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility 0s linear .25s;
 }
-.has-menu:hover .dropdown, .has-menu:focus-within .dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+/* Invisible bridge over the 12px gap above the dropdown, so the menu stays
+   open while the pointer travels from "Services" down to the links. */
+.dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.has-menu:hover .dropdown, .has-menu:focus-within .dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); transition-delay: 0s; }
 .has-menu:hover > a svg, .has-menu:focus-within > a svg { transform: rotate(180deg); }
 .dropdown a { display: flex; flex-direction: column; gap: 2px; padding: 11px 13px; border-radius: 9px; }
 .dropdown a:hover { background: rgba(212,175,55,.08); }
@@ -225,6 +228,7 @@ ul { padding-left: 1.1rem; }
     border: 0; border-left: 2px solid var(--gold-border); border-radius: 0; margin: 2px 0 6px 14px;
     min-width: 0; padding: 2px 0; background: transparent;
   }
+  .dropdown::before { content: none; }
   .dropdown a { padding: 9px 12px; }
   .dropdown a small { display: none; }
   .nav__links .btn--primary { display: inline-flex; margin-top: 14px; justify-content: center; }
